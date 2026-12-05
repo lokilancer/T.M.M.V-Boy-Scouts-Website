@@ -102,13 +102,15 @@ function setLang(lang) {
 document.getElementById("lang-btn").addEventListener("click", () => setLang(currentLang === "en" ? "ta" : "en"));
 
 /* ===== THEME ===== */
-let theme = "light";
+let theme = "dark";
 function setTheme(t) {
   theme = t;
   document.documentElement.setAttribute("data-theme", t);
   document.getElementById("theme-btn").textContent = t === "light" ? "🌙" : "☀️";
 }
 document.getElementById("theme-btn").addEventListener("click", () => setTheme(theme === "light" ? "dark" : "light"));
+setTheme(theme);
+(function(){var b=document.getElementById("scrollProgress");if(!b)return;function f(){var d=document.documentElement,m=d.scrollHeight-d.clientHeight;b.style.transform="scaleX("+(m>0?d.scrollTop/m:0)+")"}window.addEventListener("scroll",f,{passive:true});f();})();
 
 /* ===== HELPERS ===== */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
